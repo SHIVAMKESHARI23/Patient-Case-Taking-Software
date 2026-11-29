@@ -886,3 +886,192 @@ img     { max-width: 100%; }
 [data-bs-theme="dark"] .topbar-right small {
   color: #94A3B8 !important;
 }
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   PUBLIC & ABOUT PAGE DARK MODE ENHANCEMENTS
+   Ensures Core Values, Team, Metrics & Feature cards are dark with crisp text
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Background sections in dark mode */
+[data-bs-theme="dark"] .section-bg {
+  background-color: #0b1320 !important;
+}
+
+[data-bs-theme="dark"] .section-title {
+  color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .section-tag {
+  background: rgba(59, 130, 246, 0.2) !important;
+  color: #60a5fa !important;
+  border: 1px solid rgba(59, 130, 246, 0.3) !important;
+}
+
+/* Metric Cards on About Page */
+.stat-metric-card {
+  transition: var(--pc-transition);
+}
+.stat-metric-card:hover {
+  transform: translateY(-4px);
+}
+.stat-metric-blue   { background: rgba(21,101,192,.06); border: 1px solid rgba(21,101,192,.14) !important; }
+.stat-metric-green  { background: rgba(0,137,123,.06);  border: 1px solid rgba(0,137,123,.14) !important; }
+.stat-metric-orange { background: rgba(245,124,0,.06);  border: 1px solid rgba(245,124,0,.14) !important; }
+.stat-metric-purple { background: rgba(103,58,183,.06); border: 1px solid rgba(103,58,183,.14) !important; }
+
+[data-bs-theme="dark"] .stat-metric-card {
+  background: #152238 !important;
+  background-color: #152238 !important;
+  border: 1px solid #1f3352 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-bs-theme="dark"] .stat-metric-card .stat-num {
+  color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .stat-metric-card .text-muted {
+  color: #cbd5e1 !important;
+}
+
+/* Core Values Cards in Dark Mode */
+[data-bs-theme="dark"] .value-card {
+  background: #152238 !important;
+  background-color: #152238 !important;
+  border: 1px solid #1f3352 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-bs-theme="dark"] .value-card:hover {
+  background: #1a2a44 !important;
+  background-color: #1a2a44 !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6) !important;
+  transform: translateY(-6px);
+}
+
+[data-bs-theme="dark"] .value-card h6 {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+[data-bs-theme="dark"] .value-card p,
+[data-bs-theme="dark"] .value-card .text-muted {
+  color: #cbd5e1 !important; /* Crisp, easily readable light slate */
+}
+
+/* Value Icons in Dark Mode */
+[data-bs-theme="dark"] .value-icon.f-blue {
+  background: rgba(59, 130, 246, 0.22) !important;
+  color: #60a5fa !important;
+  border: 1px solid rgba(59, 130, 246, 0.35) !important;
+}
+
+[data-bs-theme="dark"] .value-icon.f-green {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #34d399 !important;
+  border: 1px solid rgba(16, 185, 129, 0.35) !important;
+}
+
+[data-bs-theme="dark"] .value-icon.f-orange {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(245, 158, 11, 0.35) !important;
+}
+
+[data-bs-theme="dark"] .value-icon.f-purple {
+  background: rgba(168, 85, 247, 0.22) !important;
+  color: #c084fc !important;
+  border: 1px solid rgba(168, 85, 247, 0.35) !important;
+}
+
+/* Team Cards in Dark Mode */
+[data-bs-theme="dark"] .team-card {
+  background: #152238 !important;
+  background-color: #152238 !important;
+  border: 1px solid #1f3352 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-bs-theme="dark"] .team-card:hover {
+  background: #1a2a44 !important;
+  background-color: #1a2a44 !important;
+  border-color: #3b82f6 !important;
+  transform: translateY(-6px);
+}
+
+[data-bs-theme="dark"] .team-card h6 {
+  color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .team-card .team-role {
+  color: #38bdf8 !important; /* Bright Sky Blue */
+  font-weight: 600 !important;
+}
+
+[data-bs-theme="dark"] .team-card p,
+[data-bs-theme="dark"] .team-card .text-muted {
+  color: #cbd5e1 !important;
+}
+
+[data-bs-theme="dark"] .team-social a {
+  background: #1e2e4a !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #243b5e !important;
+}
+
+[data-bs-theme="dark"] .team-social a:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+/* Feature Cards & Stats Bar in Dark Mode */
+[data-bs-theme="dark"] .feature-card {
+  background: #152238 !important;
+  border: 1px solid #1f3352 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-bs-theme="dark"] .feature-card h5 {
+  color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .feature-card p {
+  color: #cbd5e1 !important;
+}
+
+[data-bs-theme="dark"] .feature-card:hover {
+  background: #1a2a44 !important;
+  border-color: #3b82f6 !important;
+}
+
+[data-bs-theme="dark"] .stats-bar {
+  background: #111e33 !important;
+  border-top: 1px solid #1f3352 !important;
+  border-bottom: 1px solid #1f3352 !important;
+}
+
+[data-bs-theme="dark"] .stats-bar .stat-number {
+  color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .stats-bar .stat-label {
+  color: #94a3b8 !important;
+}
+
+/* Contact Page in Dark Mode */
+[data-bs-theme="dark"] .contact-info-card,
+[data-bs-theme="dark"] .contact-form-wrap,
+[data-bs-theme="dark"] .map-wrap {
+  background: #152238 !important;
+  border: 1px solid #1f3352 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+  color: #e2e8f0 !important;
+}
+
+[data-bs-theme="dark"] .contact-info-card h6,
+[data-bs-theme="dark"] .contact-form-wrap h4,
+[data-bs-theme="dark"] .contact-form-wrap h5 {
+  color: #ffffff !important;
+}
