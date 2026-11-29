@@ -20,6 +20,7 @@ allowed_hosts_env = os.environ.get('ALLOWED_HOSTS', '*')
 ALLOWED_HOSTS = [h.strip() for h in allowed_hosts_env.split(',') if h.strip()]
 
 CSRF_TRUSTED_ORIGINS = [
+    'https://*.vercel.app',
     'https://*.onrender.com',
     'https://*.railway.app',
     'https://*.herokuapp.com',
@@ -81,7 +82,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'myproject.wsgi.application'
 
 # ---------------------------------------------------------------------------
-# Database – SQLite (default)
+# Database – SQLite by default, or PostgreSQL if DATABASE_URL is set
 # ---------------------------------------------------------------------------
 DATABASES = {
     'default': {
@@ -89,6 +90,14 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+
+DATABASE_URL = os.environ.get('DATABASE_URL')
+if DATABASE_URL:
+    try:
+        import dj_database_url
+        DATABASES['default'] = dj_database_url.config(default=DATABASE_URL, conn_max_age=600)
+    except Exception:
+        pass
 
 # ---------------------------------------------------------------------------
 # Password validation
