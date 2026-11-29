@@ -71,29 +71,29 @@
           <div class="col-6">
             <div class="card border-0 rounded-4 p-4 text-center shadow-sm h-100" style="background:rgba(21,101,192,.06);">
               <i class="bi bi-people-fill text-primary fs-2 mb-2"></i>
-              <div class="fw-800 fs-2 text-primary">1200+</div>
-              <div class="text-muted small">Patients Served</div>
+              <div class="fw-800 fs-2 text-primary">{{ total_patients }}</div>
+              <div class="text-muted small">Registered Patients</div>
             </div>
           </div>
           <div class="col-6">
             <div class="card border-0 rounded-4 p-4 text-center shadow-sm h-100" style="background:rgba(0,137,123,.06);">
               <i class="bi bi-clipboard2-pulse-fill text-success fs-2 mb-2"></i>
-              <div class="fw-800 fs-2 text-success">4800+</div>
-              <div class="text-muted small">Case Records</div>
+              <div class="fw-800 fs-2 text-success">{{ total_cases }}</div>
+              <div class="text-muted small">Clinical Cases</div>
             </div>
           </div>
           <div class="col-6">
             <div class="card border-0 rounded-4 p-4 text-center shadow-sm h-100" style="background:rgba(245,124,0,.06);">
               <i class="bi bi-calendar2-check-fill text-warning fs-2 mb-2"></i>
-              <div class="fw-800 fs-2 text-warning">980+</div>
+              <div class="fw-800 fs-2 text-warning">{{ total_appointments }}</div>
               <div class="text-muted small">Appointments</div>
             </div>
           </div>
           <div class="col-6">
             <div class="card border-0 rounded-4 p-4 text-center shadow-sm h-100" style="background:rgba(103,58,183,.06);">
-              <i class="bi bi-award-fill fs-2 mb-2" style="color:#673AB7;"></i>
-              <div class="fw-800 fs-2" style="color:#673AB7;">5+</div>
-              <div class="text-muted small">Years of Development</div>
+              <i class="bi bi-person-badge-fill fs-2 mb-2" style="color:#673AB7;"></i>
+              <div class="fw-800 fs-2" style="color:#673AB7;">{{ total_doctors }}</div>
+              <div class="text-muted small">Specialist Doctors</div>
             </div>
           </div>
         </div>
@@ -137,61 +137,6 @@
           <div class="value-icon f-purple"><i class="bi bi-lightbulb"></i></div>
           <h6 class="fw-700">Innovation</h6>
           <p class="text-muted small mb-0">Leveraging modern technology to solve real healthcare workflow challenges.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════ TIMELINE ══════════ -->
-<section class="py-5">
-  <div class="container">
-    <div class="row g-5 align-items-start">
-      <div class="col-lg-5">
-        <span class="section-tag">Our Journey</span>
-        <h2 class="section-title text-start mt-2">Project Milestones</h2>
-        <div class="section-divider" style="margin:12px 0 24px;"></div>
-        <p class="text-muted lh-lg">
-          PatientCare MRCMS has been built phase by phase, following a structured
-          academic and professional development roadmap.
-        </p>
-        <div class="mt-4">
-          <div class="d-flex align-items-center gap-3 mb-3">
-            <span class="badge bg-success px-3 py-2">Completed</span>
-            <span class="text-muted small">Phase 1 &amp; Phase 2</span>
-          </div>
-          <div class="d-flex align-items-center gap-3">
-            <span class="badge bg-primary px-3 py-2">In Progress</span>
-            <span class="text-muted small">Phase 3 onwards</span>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-7">
-        <div class="timeline">
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-year">Phase 1 · 2026</div>
-            <div class="tl-title">Django Project Setup</div>
-            <div class="tl-desc">Virtual environment, Django installation, project structure, settings configuration, basic homepage and 404 page.</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot"></div>
-            <div class="tl-year">Phase 2 · 2026</div>
-            <div class="tl-title">Frontend Design</div>
-            <div class="tl-desc">Complete UI design — homepage, about, contact, login, registration form, and dashboard layout with sidebar.</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot" style="border-color:#90A4AE;"></div>
-            <div class="tl-year" style="color:#90A4AE;">Phase 3 · Upcoming</div>
-            <div class="tl-title" style="color:#90A4AE;">Patient Models &amp; Records</div>
-            <div class="tl-desc" style="color:#B0BEC5;">Database models, patient registration, case taking, medical records management and CRUD operations.</div>
-          </div>
-          <div class="tl-item">
-            <div class="tl-dot" style="border-color:#90A4AE;"></div>
-            <div class="tl-year" style="color:#90A4AE;">Phase 4 · Upcoming</div>
-            <div class="tl-title" style="color:#90A4AE;">Authentication &amp; Roles</div>
-            <div class="tl-desc" style="color:#B0BEC5;">User login, role-based access control (Doctor, Staff, Admin), session management and security.</div>
-          </div>
         </div>
       </div>
     </div>

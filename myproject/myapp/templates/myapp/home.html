@@ -60,22 +60,22 @@
     <div class="row g-0">
       <div class="col-6 col-md-3 stat-item">
         <span class="stat-icon text-primary"><i class="bi bi-people-fill"></i></span>
-        <div class="stat-number counter" data-target="1200">0</div>
+        <div class="stat-number counter" data-target="{{ total_patients }}">{{ total_patients }}</div>
         <div class="stat-label">Patients Registered</div>
       </div>
       <div class="col-6 col-md-3 stat-item">
         <span class="stat-icon text-success"><i class="bi bi-clipboard2-pulse-fill"></i></span>
-        <div class="stat-number counter" data-target="4800">0</div>
+        <div class="stat-number counter" data-target="{{ total_cases }}">{{ total_cases }}</div>
         <div class="stat-label">Case Records</div>
       </div>
       <div class="col-6 col-md-3 stat-item">
         <span class="stat-icon text-warning"><i class="bi bi-calendar2-week-fill"></i></span>
-        <div class="stat-number counter" data-target="980">0</div>
+        <div class="stat-number counter" data-target="{{ total_appointments }}">{{ total_appointments }}</div>
         <div class="stat-label">Appointments</div>
       </div>
       <div class="col-6 col-md-3 stat-item">
         <span class="stat-icon text-danger"><i class="bi bi-file-earmark-medical-fill"></i></span>
-        <div class="stat-number counter" data-target="3600">0</div>
+        <div class="stat-number counter" data-target="{{ total_prescriptions }}">{{ total_prescriptions }}</div>
         <div class="stat-label">Prescriptions Issued</div>
       </div>
     </div>

@@ -102,17 +102,34 @@ def home(request):
         {'icon': 'bi-prescription2',             'color': 'purple', 'title': 'Prescriptions',         'description': 'Generate and store digital prescriptions tied to each consultation record.'},
         {'icon': 'bi-shield-lock-fill',          'color': 'red',    'title': 'Secure & Private',      'description': 'Role-based access control and audit logs to protect patient data.'},
     ]
-    return render(request, 'myapp/home.html', {'page_title': 'Welcome to PatientCare', 'features': features})
+    context = {
+        'page_title': 'Welcome to PatientCare',
+        'features': features,
+        'total_patients': Patient.objects.count(),
+        'total_cases': PatientCase.objects.count(),
+        'total_appointments': Appointment.objects.count(),
+        'total_prescriptions': Prescription.objects.count(),
+        'total_doctors': Doctor.objects.filter(approval_status='approved').count(),
+    }
+    return render(request, 'myapp/home.html', context)
 
 
 def about(request):
     team = [
-        {'name': 'Dr. Arjun Sharma',  'role': 'Lead Developer',   'bio': 'Full-stack Django developer and healthcare IT enthusiast.'},
-        {'name': 'Priya Mehta',       'role': 'UI/UX Designer',   'bio': 'Bootstrap 5 specialist focused on clean healthcare interfaces.'},
-        {'name': 'Rahul Verma',       'role': 'Backend Engineer', 'bio': 'Database architect responsible for SQLite schema design.'},
-        {'name': 'Sneha Patel',       'role': 'QA & Testing',     'bio': 'Ensures every patient-facing feature is bug-free.'},
+        {'name': 'Shivam Keshari',   'role': 'Lead Developer & Architect', 'bio': 'Full-stack Django developer and healthcare IT enthusiast.'},
+        {'name': 'Priya Mehta',      'role': 'UI/UX Designer',             'bio': 'Bootstrap 5 specialist focused on clean healthcare interfaces.'},
+        {'name': 'Rahul Verma',      'role': 'Backend Engineer',           'bio': 'Database architect responsible for SQLite schema design.'},
+        {'name': 'Sneha Patel',      'role': 'QA & Testing',               'bio': 'Ensures every patient-facing feature is bug-free.'},
     ]
-    return render(request, 'myapp/about.html', {'page_title': 'About PatientCare', 'team': team})
+    context = {
+        'page_title': 'About PatientCare',
+        'team': team,
+        'total_patients': Patient.objects.count(),
+        'total_cases': PatientCase.objects.count(),
+        'total_appointments': Appointment.objects.count(),
+        'total_doctors': Doctor.objects.filter(approval_status='approved').count(),
+    }
+    return render(request, 'myapp/about.html', context)
 
 
 def contact(request):
