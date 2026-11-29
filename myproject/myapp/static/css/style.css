@@ -207,22 +207,66 @@ img     { max-width: 100%; }
 .breadcrumb-item+.breadcrumb-item::before { color: rgba(255,255,255,.4); }
 
 .value-card {
-  background: #fff; border-radius: var(--pc-radius);
-  padding: 32px 24px; text-align: center;
-  box-shadow: var(--pc-shadow); transition: var(--pc-transition);
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--pc-radius);
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transition: var(--pc-transition);
 }
-.value-card:hover { transform: translateY(-6px); box-shadow: var(--pc-shadow-hover); }
+.value-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(21, 101, 192, 0.15);
+  border-color: #93C5FD;
+}
+.value-card h6 {
+  color: #0F172A !important; /* Deep dark bold text - maximum contrast and clarity */
+  font-weight: 700 !important;
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+}
+.value-card p,
+.value-card .text-muted {
+  color: #334155 !important; /* Rich, sharp dark slate readable text */
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
 .value-icon {
   width: 72px; height: 72px; border-radius: 20px;
   display: flex; align-items: center; justify-content: center;
   font-size: 1.8rem; margin: 0 auto 18px;
 }
 .team-card {
-  background: #fff; border-radius: var(--pc-radius);
-  box-shadow: var(--pc-shadow); transition: var(--pc-transition);
-  overflow: hidden; text-align: center;
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--pc-radius);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transition: var(--pc-transition);
+  overflow: hidden;
+  text-align: center;
 }
-.team-card:hover { transform: translateY(-6px); box-shadow: var(--pc-shadow-hover); }
+.team-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(21, 101, 192, 0.15);
+  border-color: #93C5FD;
+}
+.team-card h6 {
+  color: #0F172A !important; /* Deep dark bold text */
+  font-weight: 700 !important;
+  font-size: 1.1rem;
+}
+.team-card .team-role {
+  font-size: .85rem;
+  color: #0284C7 !important;
+  font-weight: 600 !important;
+}
+.team-card p,
+.team-card .text-muted {
+  color: #334155 !important; /* Rich dark readable text */
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
 .team-avatar {
   width: 92px; height: 92px; border-radius: 50%;
   background: linear-gradient(135deg, var(--pc-primary-dark), var(--pc-primary));
@@ -230,7 +274,6 @@ img     { max-width: 100%; }
   font-size: 2.2rem; color: #fff; margin: 32px auto 16px;
 }
 .team-info { padding: 0 20px 28px; }
-.team-role { font-size: .82rem; color: var(--pc-secondary); font-weight: 600; }
 .team-social a {
   width: 32px; height: 32px; border-radius: 50%;
   background: rgba(21,101,192,.1); color: var(--pc-primary);
