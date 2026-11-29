@@ -1,0 +1,244 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+
+{% block title %}About Us | PatientCare MRCMS{% endblock %}
+{% block nav_about %}active{% endblock %}
+
+{% block content %}
+
+<!-- ══════════ PAGE HERO ══════════ -->
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-3">
+        <li class="breadcrumb-item"><a href="{% url 'myapp:home' %}"><i class="bi bi-house-door me-1"></i>Home</a></li>
+        <li class="breadcrumb-item active">About Us</li>
+      </ol>
+    </nav>
+    <h1><i class="bi bi-info-circle me-2"></i>About PatientCare</h1>
+    <p class="mt-2 mb-0" style="color:rgba(255,255,255,.8); max-width:560px;">
+      Learn about our mission, vision, core values, and the team behind
+      the PatientCare Medical Record Management System.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════ MISSION & VISION ══════════ -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <span class="section-tag">Who We Are</span>
+        <h2 class="section-title text-start mt-2">Our Mission &amp; Vision</h2>
+        <div class="section-divider" style="margin:12px 0 20px;"></div>
+        <p class="text-muted lh-lg">
+          <strong>PatientCare MRCMS</strong> was developed to address the growing need for a
+          unified, digital platform for managing patient data in healthcare settings. We believe
+          every patient deserves accurate, accessible, and secure medical records.
+        </p>
+        <p class="text-muted lh-lg">
+          Our system empowers healthcare providers — from solo practitioners to multi-specialty
+          clinics — to maintain complete clinical histories, streamline workflows, and deliver
+          better patient outcomes through data-driven decisions.
+        </p>
+        <div class="row g-3 mt-2">
+          <div class="col-6">
+            <div class="d-flex align-items-start gap-3">
+              <div class="f-icon f-blue mt-1" style="min-width:44px;width:44px;height:44px;font-size:1.1rem;">
+                <i class="bi bi-bullseye"></i>
+              </div>
+              <div>
+                <h6 class="fw-700 mb-1">Mission</h6>
+                <p class="text-muted small mb-0">To digitize and simplify healthcare record management for every clinic.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="d-flex align-items-start gap-3">
+              <div class="f-icon f-green mt-1" style="min-width:44px;width:44px;height:44px;font-size:1.1rem;">
+                <i class="bi bi-eye"></i>
+              </div>
+              <div>
+                <h6 class="fw-700 mb-1">Vision</h6>
+                <p class="text-muted small mb-0">A world where patient data is always accurate, secure, and accessible.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6">
+            <div class="card border-0 rounded-4 p-4 text-center shadow-sm h-100" style="background:rgba(21,101,192,.06);">
+              <i class="bi bi-people-fill text-primary fs-2 mb-2"></i>
+              <div class="fw-800 fs-2 text-primary">1200+</div>
+              <div class="text-muted small">Patients Served</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="card border-0 rounded-4 p-4 text-center shadow-sm h-100" style="background:rgba(0,137,123,.06);">
+              <i class="bi bi-clipboard2-pulse-fill text-success fs-2 mb-2"></i>
+              <div class="fw-800 fs-2 text-success">4800+</div>
+              <div class="text-muted small">Case Records</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="card border-0 rounded-4 p-4 text-center shadow-sm h-100" style="background:rgba(245,124,0,.06);">
+              <i class="bi bi-calendar2-check-fill text-warning fs-2 mb-2"></i>
+              <div class="fw-800 fs-2 text-warning">980+</div>
+              <div class="text-muted small">Appointments</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="card border-0 rounded-4 p-4 text-center shadow-sm h-100" style="background:rgba(103,58,183,.06);">
+              <i class="bi bi-award-fill fs-2 mb-2" style="color:#673AB7;"></i>
+              <div class="fw-800 fs-2" style="color:#673AB7;">5+</div>
+              <div class="text-muted small">Years of Development</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CORE VALUES ══════════ -->
+<section class="py-5 section-bg">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">Our Principles</span>
+      <h2 class="section-title">Core Values</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <div class="value-card">
+          <div class="value-icon f-blue"><i class="bi bi-shield-check"></i></div>
+          <h6 class="fw-700">Security First</h6>
+          <p class="text-muted small mb-0">Patient data is protected with role-based access, encryption, and audit trails.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="value-card">
+          <div class="value-icon f-green"><i class="bi bi-heart-pulse"></i></div>
+          <h6 class="fw-700">Patient-Centric</h6>
+          <p class="text-muted small mb-0">Every design decision is made with the patient's wellbeing at the centre.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="value-card">
+          <div class="value-icon f-orange"><i class="bi bi-graph-up-arrow"></i></div>
+          <h6 class="fw-700">Continuous Improvement</h6>
+          <p class="text-muted small mb-0">Regular updates based on user feedback and evolving healthcare standards.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="value-card">
+          <div class="value-icon f-purple"><i class="bi bi-lightbulb"></i></div>
+          <h6 class="fw-700">Innovation</h6>
+          <p class="text-muted small mb-0">Leveraging modern technology to solve real healthcare workflow challenges.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TIMELINE ══════════ -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5">
+        <span class="section-tag">Our Journey</span>
+        <h2 class="section-title text-start mt-2">Project Milestones</h2>
+        <div class="section-divider" style="margin:12px 0 24px;"></div>
+        <p class="text-muted lh-lg">
+          PatientCare MRCMS has been built phase by phase, following a structured
+          academic and professional development roadmap.
+        </p>
+        <div class="mt-4">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="badge bg-success px-3 py-2">Completed</span>
+            <span class="text-muted small">Phase 1 &amp; Phase 2</span>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="badge bg-primary px-3 py-2">In Progress</span>
+            <span class="text-muted small">Phase 3 onwards</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">Phase 1 · 2026</div>
+            <div class="tl-title">Django Project Setup</div>
+            <div class="tl-desc">Virtual environment, Django installation, project structure, settings configuration, basic homepage and 404 page.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-year">Phase 2 · 2026</div>
+            <div class="tl-title">Frontend Design</div>
+            <div class="tl-desc">Complete UI design — homepage, about, contact, login, registration form, and dashboard layout with sidebar.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="border-color:#90A4AE;"></div>
+            <div class="tl-year" style="color:#90A4AE;">Phase 3 · Upcoming</div>
+            <div class="tl-title" style="color:#90A4AE;">Patient Models &amp; Records</div>
+            <div class="tl-desc" style="color:#B0BEC5;">Database models, patient registration, case taking, medical records management and CRUD operations.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot" style="border-color:#90A4AE;"></div>
+            <div class="tl-year" style="color:#90A4AE;">Phase 4 · Upcoming</div>
+            <div class="tl-title" style="color:#90A4AE;">Authentication &amp; Roles</div>
+            <div class="tl-desc" style="color:#B0BEC5;">User login, role-based access control (Doctor, Staff, Admin), session management and security.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TEAM ══════════ -->
+<section class="py-5 section-bg">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-tag">The Team</span>
+      <h2 class="section-title">Meet the Developers</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="row g-4 justify-content-center">
+      {% for member in team %}
+      <div class="col-sm-6 col-lg-3">
+        <div class="team-card">
+          <div class="team-avatar">
+            <i class="bi bi-person-fill"></i>
+          </div>
+          <div class="team-info">
+            <h6 class="fw-700 mb-1">{{ member.name }}</h6>
+            <div class="team-role mb-2">{{ member.role }}</div>
+            <p class="text-muted small mb-3">{{ member.bio }}</p>
+            <div class="team-social">
+              <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+              <a href="#" aria-label="Email"><i class="bi bi-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="mb-3"><i class="bi bi-envelope-heart me-2 text-warning"></i>Have Questions?</h2>
+    <p class="mb-4">We'd love to hear from you. Reach out through our contact page.</p>
+    <a href="{% url 'myapp:contact' %}" class="btn btn-warning btn-pc btn-lg fw-600 shadow px-5">
+      <i class="bi bi-chat-dots me-2"></i>Contact Us
+    </a>
+  </div>
+</section>
+
+{% endblock %}
