@@ -17,6 +17,11 @@ venv.bak/
 *.log
 local_settings.py
 db.sqlite3-journal
+*.sqlite3
+*.sqlite3-journal
+*.db
+db.sqlite3
+myproject/db.sqlite3
 
 # Static collected files (generated on deploy by collectstatic)
 staticfiles/

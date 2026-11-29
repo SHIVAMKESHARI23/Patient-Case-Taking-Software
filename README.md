@@ -25,10 +25,11 @@ PatientCare is a role-based clinical case taking and medical record management w
    ```bash
    pip install -r requirements.txt
    ```
-3. Run migrations:
+3. Run migrations and seed sample data:
    ```bash
    cd myproject
    python manage.py migrate
+   python manage.py seed_data
    ```
 4. Start development server:
    ```bash
