@@ -131,7 +131,7 @@ def about(request):
             'bio': 'Frontend specialist focused on responsive healthcare interfaces, user experience, and interactive components.',
             'phone': '83229980621',
             'email': 'agamkr.rakesh@gmail.com',
-            'linkedin': '',
+            'linkedin': 'https://www.linkedin.com/in/agam-kumar-1ba2b0299',
             'github': 'https://github.com/agamAk47',
         },
         {
