@@ -18,15 +18,23 @@ DEBUG = os.environ.get('DEBUG', 'True').lower() in ('true', '1', 't')
 
 allowed_hosts_env = os.environ.get('ALLOWED_HOSTS', '*')
 ALLOWED_HOSTS = [h.strip() for h in allowed_hosts_env.split(',') if h.strip()]
+render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if render_host:
+    if render_host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(render_host)
 
 CSRF_TRUSTED_ORIGINS = [
-    'https://*.vercel.app',
     'https://*.onrender.com',
+    'https://*.vercel.app',
     'https://*.railway.app',
     'https://*.herokuapp.com',
     'http://localhost:8000',
     'http://127.0.0.1:8000',
 ]
+if render_host:
+    origin = f'https://{render_host}'
+    if origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(origin)
 extra_origins = os.environ.get('CSRF_TRUSTED_ORIGINS')
 if extra_origins:
     CSRF_TRUSTED_ORIGINS.extend([origin.strip() for origin in extra_origins.split(',') if origin.strip()])
