@@ -40,3 +40,5 @@ Desktop.ini
 # Agent & scratch files
 .agent/
 scratch/
+datadump.json
+*.json.bak
