@@ -116,10 +116,33 @@ def home(request):
 
 def about(request):
     team = [
-        {'name': 'Shivam Keshari',   'role': 'Lead Developer & Architect', 'bio': 'Full-stack Django developer and healthcare IT enthusiast.'},
-        {'name': 'Priya Mehta',      'role': 'UI/UX Designer',             'bio': 'Bootstrap 5 specialist focused on clean healthcare interfaces.'},
-        {'name': 'Rahul Verma',      'role': 'Backend Engineer',           'bio': 'Database architect responsible for SQLite schema design.'},
-        {'name': 'Sneha Patel',      'role': 'QA & Testing',               'bio': 'Ensures every patient-facing feature is bug-free.'},
+        {
+            'name': 'Shivam Keshari',
+            'role': 'Lead Full-Stack Developer & Architect',
+            'bio': 'Full-stack Django architect specializing in healthcare systems, database design, and end-to-end development.',
+            'phone': '9347804434',
+            'email': 'shivamkeshari2327@gmail.com',
+            'linkedin': 'https://www.linkedin.com/in/shivam-k23/',
+            'github': 'https://github.com/SHIVAMKESHARI23',
+        },
+        {
+            'name': 'Agam Kumar',
+            'role': 'Frontend & UI/UX Developer',
+            'bio': 'Frontend specialist focused on responsive healthcare interfaces, user experience, and interactive components.',
+            'phone': '83229980621',
+            'email': 'agamkr.rakesh@gmail.com',
+            'linkedin': '',
+            'github': 'https://github.com/agamAk47',
+        },
+        {
+            'name': 'Manish Kumar Singh',
+            'role': 'Backend & Database Engineer',
+            'bio': 'Backend developer focused on clinical data modeling, database architecture, and secure API integrations.',
+            'phone': '9760846762',
+            'email': 'singh.manish.rudp@gmail.com',
+            'linkedin': 'https://www.linkedin.com/in/manishsingh82/',
+            'github': 'https://github.com/Manishsingh863788',
+        },
     ]
     context = {
         'page_title': 'About PatientCare',

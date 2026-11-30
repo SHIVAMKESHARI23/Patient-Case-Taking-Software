@@ -150,23 +150,43 @@
       <span class="section-tag">The Team</span>
       <h2 class="section-title">Meet the Developers</h2>
       <div class="section-divider"></div>
+      <p class="text-muted mt-3">The dedicated 3-member engineering team behind PatientCare MRCMS</p>
     </div>
     <div class="row g-4 justify-content-center">
       {% for member in team %}
-      <div class="col-sm-6 col-lg-3">
-        <div class="team-card">
-          <div class="team-avatar">
-            <i class="bi bi-person-fill"></i>
-          </div>
-          <div class="team-info">
-            <h6 class="fw-700 mb-1">{{ member.name }}</h6>
-            <div class="team-role mb-2">{{ member.role }}</div>
-            <p class="text-muted small mb-3">{{ member.bio }}</p>
-            <div class="team-social">
-              <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
-              <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-              <a href="#" aria-label="Email"><i class="bi bi-envelope"></i></a>
+      <div class="col-md-6 col-lg-4">
+        <div class="team-card h-100 d-flex flex-column justify-content-between p-3">
+          <div>
+            <div class="team-avatar">
+              <i class="bi bi-person-fill"></i>
             </div>
+            <div class="team-info pb-2">
+              <h5 class="fw-700 mb-1">{{ member.name }}</h5>
+              <div class="team-role mb-2">{{ member.role }}</div>
+              <p class="text-muted small mb-3">{{ member.bio }}</p>
+              
+              <div class="developer-contact text-start small mb-3 p-3 rounded">
+                <div class="d-flex align-items-center mb-2 text-truncate">
+                  <i class="bi bi-telephone-fill text-primary me-2"></i>
+                  <a href="tel:{{ member.phone }}" class="text-decoration-none dev-contact-link">{{ member.phone }}</a>
+                </div>
+                <div class="d-flex align-items-center text-truncate">
+                  <i class="bi bi-envelope-fill text-danger me-2"></i>
+                  <a href="mailto:{{ member.email }}" class="text-decoration-none dev-contact-link" title="{{ member.email }}">{{ member.email }}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="team-social mt-auto pt-3 border-top">
+            {% if member.github %}
+            <a href="{{ member.github }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub Profile"><i class="bi bi-github"></i></a>
+            {% endif %}
+            {% if member.linkedin %}
+            <a href="{{ member.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn Profile"><i class="bi bi-linkedin"></i></a>
+            {% endif %}
+            <a href="mailto:{{ member.email }}" aria-label="Email" title="Email {{ member.name }}"><i class="bi bi-envelope"></i></a>
+            <a href="tel:{{ member.phone }}" aria-label="Phone" title="Call {{ member.name }}"><i class="bi bi-telephone"></i></a>
           </div>
         </div>
       </div>
