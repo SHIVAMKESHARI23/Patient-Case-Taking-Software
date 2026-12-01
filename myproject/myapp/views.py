@@ -895,20 +895,14 @@ from django.shortcuts import get_object_or_404
 def case_list(request):
     """
     List all consultation cases with filtering by status and search by patient/case number.
-    Authorized doctors and admins only.
+    Authorized doctors only (Admins do not take or manage clinical cases).
     """
-    if not (_is_doctor(request.user) or _is_admin(request.user)):
-        messages.error(request, 'Access denied. Doctor access required.')
+    if not _is_doctor(request.user):
+        messages.error(request, 'Access denied. Case taking is restricted to authorized doctors only.')
         return _redirect_by_role(request.user)
 
     cases = PatientCase.objects.select_related('patient', 'doctor', 'patient__user').order_by('-case_date', '-created_at')
-
-    # If doctor is not admin, show their cases or all cases
-    if _is_doctor(request.user) and not _is_admin(request.user):
-        doctor = request.user.doctor_profile
-        # allow viewing all clinic cases or filter by current doctor
-    else:
-        doctor = None
+    doctor = request.user.doctor_profile
 
     q = request.GET.get('q', '').strip()
     status_filter = request.GET.get('status', '').strip()
@@ -943,16 +937,13 @@ def case_list(request):
 def case_create(request):
     """
     Unified 9-section case taking form.
-    Only authorized doctors (or admin) can create new case records.
+    Only authorized doctors can create new case records.
     """
-    if not (_is_doctor(request.user) or _is_admin(request.user)):
-        messages.error(request, 'Access denied. Only authorized doctors can create consultation records.')
+    if not _is_doctor(request.user):
+        messages.error(request, 'Access denied. Only authorized doctors can take consultation cases.')
         return _redirect_by_role(request.user)
 
-    doctor = getattr(request.user, 'doctor_profile', None)
-    if not doctor and _is_admin(request.user):
-        # Admin can use the first doctor or prompt
-        doctor = Doctor.objects.first()
+    doctor = request.user.doctor_profile
 
     selected_patient_id = request.GET.get('patient_id', '')
     selected_patient = None
@@ -1035,12 +1026,12 @@ def case_edit(request, pk):
     Edit an existing consultation record.
     Doctors only.
     """
-    if not (_is_doctor(request.user) or _is_admin(request.user)):
-        messages.error(request, 'Access denied. Doctor access required.')
+    if not _is_doctor(request.user):
+        messages.error(request, 'Access denied. Only authorized doctors can edit consultation cases.')
         return _redirect_by_role(request.user)
 
     case = get_object_or_404(PatientCase, pk=pk)
-    doctor = getattr(request.user, 'doctor_profile', case.doctor)
+    doctor = request.user.doctor_profile
 
     cc = case.chief_complaints.first()
     vitals = case.vitals.first()
@@ -1345,8 +1336,8 @@ def case_diagnosis_manage(request, case_id):
     """
     Doctor adds or manages diagnosis and clinical observations for a case.
     """
-    if not (_is_doctor(request.user) or _is_admin(request.user)):
-        messages.error(request, 'Access denied. Doctor access required.')
+    if not _is_doctor(request.user):
+        messages.error(request, 'Access denied. Only authorized doctors can manage clinical diagnoses.')
         return _redirect_by_role(request.user)
 
     case = get_object_or_404(PatientCase, pk=case_id)
@@ -1380,7 +1371,7 @@ def prescription_create(request, case_id):
     """
     Doctor creates or edits a digital prescription with multiple medicine items.
     """
-    if not (_is_doctor(request.user) or _is_admin(request.user)):
+    if not _is_doctor(request.user):
         messages.error(request, 'Access denied. Only authorized doctors can issue prescriptions.')
         return _redirect_by_role(request.user)
 

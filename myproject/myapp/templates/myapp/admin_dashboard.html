@@ -144,11 +144,7 @@
       <span class="nav-badge">{{ total_doctors }}</span>
     </a>
 
-    <div class="pc-nav-label">Clinical</div>
-    <a href="{% url 'myapp:case_list' %}" class="pc-nav-link">
-      <i class="bi bi-clipboard2-pulse-fill"></i> All Cases
-      <span class="nav-badge">{{ total_cases }}</span>
-    </a>
+    <div class="pc-nav-label">Schedule</div>
     <a href="{% url 'myapp:admin_appointments' %}" class="pc-nav-link">
       <i class="bi bi-calendar2-check-fill"></i> Appointments
       <span class="nav-badge">{{ total_appointments }}</span>

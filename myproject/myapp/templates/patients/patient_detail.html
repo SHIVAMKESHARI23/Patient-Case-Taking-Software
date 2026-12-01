@@ -12,7 +12,7 @@
   <style>
     :root{--sidebar-width:250px;--topbar-height:62px;}
     body{font-family:'Poppins',sans-serif;background:#F0F4F8;overflow-x:hidden;}
-    .pc-sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-width);background:linear-gradient(180deg,#1565C0 0%,#0D47A1 100%);z-index:1050;display:flex;flex-direction:column;}
+    .pc-sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-width);background:{% if request.user.is_superuser or request.user.is_staff %}linear-gradient(180deg,#0D1B2A 0%,#1A2A3A 60%,#0D1B2A 100%){% else %}linear-gradient(180deg,#1565C0 0%,#0D47A1 100%){% endif %};z-index:1050;display:flex;flex-direction:column;}
     .sb-brand{display:flex;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.12);}
     .sb-brand .ico{width:38px;height:38px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;}
     .sb-brand h6{color:#fff;font-weight:700;font-size:.9rem;margin:0;}
@@ -61,14 +61,24 @@
   </div>
   <nav class="sb-nav">
     <div class="sb-label">Main</div>
+    {% if request.user.is_superuser or request.user.is_staff %}
+    <a href="{% url 'myapp:admin_dashboard' %}" class="sb-link"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+    {% else %}
     <a href="{% url 'myapp:doctor_portal' %}" class="sb-link"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+    {% endif %}
     <div class="sb-label">Patients</div>
     <a href="{% url 'myapp:patient_list' %}" class="sb-link active"><i class="bi bi-people-fill"></i> All Patients</a>
     <div class="sb-label">Clinical</div>
+    {% if not request.user.is_superuser and not request.user.is_staff %}
     <a href="{% url 'myapp:case_list' %}" class="sb-link"><i class="bi bi-clipboard2-pulse-fill"></i> Case Taking</a>
+    {% endif %}
     <a href="{% url 'myapp:prescription_list' %}" class="sb-link"><i class="bi bi-prescription2"></i> Prescriptions</a>
     <div class="sb-label">Schedule</div>
+    {% if request.user.is_superuser or request.user.is_staff %}
+    <a href="{% url 'myapp:admin_appointments' %}" class="sb-link"><i class="bi bi-calendar2-check-fill"></i> Appointments</a>
+    {% else %}
     <a href="{% url 'myapp:doctor_appointments' %}" class="sb-link"><i class="bi bi-calendar2-check-fill"></i> Appointments</a>
+    {% endif %}
   </nav>
   <div class="sb-foot"><a href="{% url 'myapp:logout' %}" class="sb-link" style="padding:9px 12px;border-radius:8px;background:rgba(255,255,255,.08);"><i class="bi bi-box-arrow-left"></i> Logout</a></div>
 </aside>
@@ -83,9 +93,11 @@
     </div>
   </div>
   <div class="d-flex align-items-center gap-2">
+    {% if not request.user.is_superuser and not request.user.is_staff %}
     <a href="{% url 'myapp:case_create' %}?patient_id={{ patient.pk }}" class="btn btn-sm btn-primary" style="border-radius:8px;font-size:.8rem;font-weight:600;">
       <i class="bi bi-plus-circle me-1"></i>Start New Case
     </a>
+    {% endif %}
     <a href="{% url 'myapp:patient_edit' patient.pk %}" class="btn btn-sm btn-warning text-white" style="border-radius:8px;font-size:.8rem;font-weight:600;">
       <i class="bi bi-pencil-square me-1"></i>Edit Patient
     </a>

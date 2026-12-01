@@ -484,3 +484,31 @@ class PatientCareSystemTests(TestCase):
         # Ensure Patient A's prescription is not in Patient B's list
         self.assertNotIn(rx_a, res_list.context['prescriptions'])
         self.client.logout()
+
+    # ───────────────────────────────────────────────────────────
+    # 14. DOCTOR QUICK ACTIONS & ADMIN CASE-TAKING RESTRICTION
+    # ───────────────────────────────────────────────────────────
+    def test_doctor_portal_no_duplicate_quick_actions(self):
+        """Verify Doctor Portal renders only 4 Quick Actions (no duplicate Appointments/Prescriptions)."""
+        self.client.login(username='test_doctor', password='DoctorPassword123')
+        res = self.client.get(reverse('myapp:doctor_portal'))
+        self.assertEqual(res.status_code, 200)
+        html = res.content.decode('utf-8')
+        self.assertEqual(html.count('class="quick-action-card"'), 4)
+        self.client.logout()
+
+    def test_admin_cannot_access_case_taking(self):
+        """Verify Admin portal hides Case Taking and blocks Admin from creating/listing cases."""
+        self.client.login(username='test_admin', password='AdminPassword123')
+        res_dash = self.client.get(reverse('myapp:admin_dashboard'))
+        self.assertEqual(res_dash.status_code, 200)
+        dash_html = res_dash.content.decode('utf-8')
+        self.assertNotIn(reverse('myapp:case_list'), dash_html)
+        self.assertNotIn(reverse('myapp:case_create'), dash_html)
+
+        res_case_list = self.client.get(reverse('myapp:case_list'), follow=False)
+        self.assertEqual(res_case_list.status_code, 302)
+
+        res_case_create = self.client.get(reverse('myapp:case_create'), follow=False)
+        self.assertEqual(res_case_create.status_code, 302)
+        self.client.logout()

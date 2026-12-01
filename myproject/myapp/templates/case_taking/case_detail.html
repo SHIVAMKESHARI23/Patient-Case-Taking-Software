@@ -72,12 +72,18 @@
   </div>
   <nav class="sb-nav">
     <div class="sb-label">Main</div>
+    {% if request.user.is_superuser or request.user.is_staff %}
+    <a href="{% url 'myapp:admin_dashboard' %}" class="sb-link"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+    <div class="sb-label">Patients</div>
+    <a href="{% url 'myapp:patient_list' %}" class="sb-link"><i class="bi bi-people-fill"></i> All Patients</a>
+    {% else %}
     <a href="{% url 'myapp:doctor_portal' %}" class="sb-link"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
     <div class="sb-label">Patients</div>
     <a href="{% url 'myapp:patient_list' %}" class="sb-link"><i class="bi bi-people-fill"></i> All Patients</a>
     <div class="sb-label">Clinical</div>
     <a href="{% url 'myapp:case_list' %}" class="sb-link active"><i class="bi bi-clipboard2-pulse-fill"></i> Case Taking</a>
     <a href="{% url 'myapp:case_create' %}" class="sb-link"><i class="bi bi-plus-circle-fill"></i> New Case</a>
+    {% endif %}
   </nav>
   <div class="sb-foot"><a href="{% url 'myapp:logout' %}" class="sb-link" style="padding:9px 12px;border-radius:8px;background:rgba(255,255,255,.08);"><i class="bi bi-box-arrow-left"></i> Logout</a></div>
 </aside>
@@ -100,7 +106,7 @@
       <i class="bi bi-prescription2 me-1"></i> View Prescription (Rx)
     </a>
     {% endif %}
-    {% if not request.user.patient_profile %}
+    {% if request.user.doctor_profile %}
     <a href="{% url 'myapp:case_diagnosis_manage' case.pk %}" class="btn btn-sm btn-outline-primary" style="border-radius:8px;">
       <i class="bi bi-heart-pulse me-1"></i> Diagnosis
     </a>

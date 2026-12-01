@@ -84,7 +84,9 @@
     <div class="sb-label">Patients</div>
     <a href="{% url 'myapp:patient_list' %}" class="sb-link active"><i class="bi bi-people-fill"></i> All Patients</a>
     <div class="sb-label">Clinical</div>
+    {% if not request.user.is_superuser and not request.user.is_staff %}
     <a href="{% url 'myapp:case_list' %}" class="sb-link"><i class="bi bi-clipboard2-pulse-fill"></i> Case Taking</a>
+    {% endif %}
     <a href="{% url 'myapp:prescription_list' %}" class="sb-link"><i class="bi bi-prescription2"></i> Prescriptions</a>
     <div class="sb-label">Schedule</div>
     {% if request.user.is_superuser or request.user.is_staff %}
